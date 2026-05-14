@@ -1,0 +1,389 @@
+{
+	"info": {
+		"_postman_id": "antiplag-collection",
+		"name": "Antiplag API Collection",
+		"description": "Коллекция API для системы проверки работ на плагиат",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Works",
+			"item": [
+				{
+					"name": "Submit Work",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "StudentName",
+									"value": "Иван Иванов",
+									"type": "text"
+								},
+								{
+									"key": "AssignmentId",
+									"value": "assignment-1",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/Works/submit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"Works",
+								"submit"
+							]
+						},
+						"description": "Отправить работу на проверку"
+					}
+				},
+				{
+					"name": "Get Work",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/Works/:workId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"Works",
+								":workId"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить информацию о работе"
+					}
+				},
+				{
+					"name": "Get Work Reports",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/Works/:workId/reports",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"Works",
+								":workId",
+								"reports"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить аналитику по контрольной работе"
+					}
+				},
+				{
+					"name": "Get Word Cloud",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/Works/:workId/wordcloud",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"Works",
+								":workId",
+								"wordcloud"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить облако слов для работы"
+					}
+				}
+			]
+		},
+		{
+			"name": "File Storing Service",
+			"item": [
+				{
+					"name": "Upload File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "StudentName",
+									"value": "Иван Иванов",
+									"type": "text"
+								},
+								{
+									"key": "AssignmentId",
+									"value": "assignment-1",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:5001/api/Files/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"Files",
+								"upload"
+							]
+						},
+						"description": "Загрузить файл работы (прямой вызов File Storing Service)"
+					}
+				},
+				{
+					"name": "Get Work",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5001/api/Files/:workId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"Files",
+								":workId"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить информацию о работе"
+					}
+				},
+				{
+					"name": "Get All Works",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5001/api/Files",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"Files"
+							]
+						},
+						"description": "Получить все работы"
+					}
+				},
+				{
+					"name": "Download File",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5001/api/Files/:workId/download",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"Files",
+								":workId",
+								"download"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Скачать файл работы"
+					}
+				}
+			]
+		},
+		{
+			"name": "File Analysis Service",
+			"item": [
+				{
+					"name": "Analyze Work",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5002/api/Analysis/analyze/:workId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5002",
+							"path": [
+								"api",
+								"Analysis",
+								"analyze",
+								":workId"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Запустить анализ работы (прямой вызов File Analysis Service)"
+					}
+				},
+				{
+					"name": "Get Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5002/api/Analysis/reports/:reportId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5002",
+							"path": [
+								"api",
+								"Analysis",
+								"reports",
+								":reportId"
+							],
+							"variable": [
+								{
+									"key": "reportId",
+									"value": "",
+									"description": "ID отчета"
+								}
+							]
+						},
+						"description": "Получить отчет по ID"
+					}
+				},
+				{
+					"name": "Get Work Reports",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5002/api/Analysis/works/:workId/reports",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5002",
+							"path": [
+								"api",
+								"Analysis",
+								"works",
+								":workId",
+								"reports"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить все отчеты по работе"
+					}
+				},
+				{
+					"name": "Get Word Cloud",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5002/api/Analysis/works/:workId/wordcloud",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5002",
+							"path": [
+								"api",
+								"Analysis",
+								"works",
+								":workId",
+								"wordcloud"
+							],
+							"variable": [
+								{
+									"key": "workId",
+									"value": "",
+									"description": "ID работы"
+								}
+							]
+						},
+						"description": "Получить облако слов для работы"
+					}
+				}
+			]
+		}
+	]
+}
+

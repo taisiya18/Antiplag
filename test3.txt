@@ -1,0 +1,4 @@
+Откройте в браузере:
+- API Gateway: http://localhost:5000/swagger
+- File Storing Service: http://localhost:5001/swagger
+- File Analysis Service: http://localhost:5002/swagger
